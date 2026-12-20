@@ -1,5 +1,6 @@
 'use strict';
 
+// Contact: Telegram @monarch_mst | phone 09358980112.
 // Every phone is live HTML, so the brand and messages can be edited without images.
 const bunny = '<span class="logo-art " aria-hidden="true"><img src="assets/bugsy-original.jpeg" alt="" width="1000" height="1000"></span>';
 const contacts = [
@@ -158,7 +159,7 @@ function measureHero(){
 }
 function renderHero(scroll){
   const m=heroMetrics;
-  const travel=hero.offsetHeight-m.height;
+  const travel=Math.max(1,hero.offsetHeight-m.height);
   const p=reducedMotion.matches?0:clamp(scroll/Math.max(1,travel));
   const merge=phase(p,.06,.43);
   const dark=phase(p,.43,.65);
@@ -178,6 +179,10 @@ function renderHero(scroll){
   heroPin.style.setProperty('--dark-reveal',dark);
   heroPin.style.setProperty('--screen-opacity',1-phase(p,.67,.77));
   heroPin.style.setProperty('--backdrop-opacity',phase(p,.94,1));
+  const messageProgress=phase(p,.76,.93);
+  const messageOpacity=phase(p,.72,.79)*(1-phase(p,.89,.97));
+  heroPin.style.setProperty('--message-progress',messageProgress);
+  heroPin.style.setProperty('--message-opacity',messageOpacity);
   heroPin.style.setProperty('--edge-color',`rgb(${lerp(17,18,zoom)} ${lerp(17,18,zoom)} ${lerp(17,18,zoom)})`);
   heroCopy.inert=copyFade>.98;
   hero.dataset.phase=p<.06?'intro':p<.43?'merge':p<.65?'dark-reveal':p<.77?'single-dark':'section-transition';
@@ -195,7 +200,7 @@ const packet=document.querySelector('.mg-packet');
 const codeText=document.querySelector('.mg-code');
 const CIPHER='Q7AIR·R2X9';
 const GLYPHS='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-let routePoints=[],routeSteps=[],routePinned=false,routeHeader=80;
+let routePoints=[],routeSteps=[];
 function measureRoute(){
   if(!routeScene)return;
   routeScene.style.setProperty('--mg-scene-h',routeScene.clientHeight+'px');
@@ -209,8 +214,6 @@ function measureRoute(){
   };
   routePoints=[at('.mg-user-a .mg-at'),at('.mg-phone-a .mg-slot'),at('.mg-server .mg-in'),at('.mg-server .mg-core'),at('.mg-server .mg-out'),at('.mg-phone-b .mg-slot'),at('.mg-user-b .mg-at')];
   routeSteps=[{t:0,i:0},{t:.06,i:0},{t:.26,i:1},{t:.32,i:1},{t:.42,i:1},{t:.52,i:2},{t:.56,i:3},{t:.64,i:3},{t:.69,i:4},{t:.86,i:5},{t:.90,i:5},{t:1,i:6}];
-  routePinned=getComputedStyle(routeStage).position==='sticky';
-  routeHeader=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header'))||80;
   routeScene.style.setProperty('--mg-ready','1');
   drawRoute();
 }
@@ -228,14 +231,20 @@ function drawRoute(){
     routeSegs.append(line);
   }
 }
-function routeProgress(view){
-  if(reducedMotion.matches)return 1;
-  if(routePinned){
-    const range=routeTrack.offsetHeight-routeStage.offsetHeight;
-    return range>60?clamp((routeHeader-routeTrack.getBoundingClientRect().top)/range):0;
+// Replay while the route is visible without holding the page in place.
+let routeFrame=0;
+function playRoute(){
+  if(routeFrame)return;
+  if(reducedMotion.matches){renderRoute(1);return;}
+  const start=performance.now();
+  const duration=6000;
+  const hold=900;
+  function frame(now){
+    const elapsed=(now-start)%(duration+hold);
+    renderRoute(clamp(elapsed/duration));
+    routeFrame=requestAnimationFrame(frame);
   }
-  const r=routeScene.getBoundingClientRect();
-  return clamp((view*.75-r.top)/(view*.5+r.height));
+  routeFrame=requestAnimationFrame(frame);
 }
 function renderRoute(p){
   if(!routePoints.length)return;
@@ -270,7 +279,6 @@ function renderScroll(){
   for(const section of sections){if(section.getBoundingClientRect().top<=90) active=section;}
   header.classList.toggle('on-dark',active.classList.contains('dark'));
   renderHero(Math.max(0,y-hero.offsetTop));
-  renderRoute(routeProgress(view));
   if(reducedMotion.matches) return;
   const expRect=experience.getBoundingClientRect();
   const expProgress=clamp((view*.35-expRect.top)/(experience.offsetHeight-view*.45));
@@ -281,10 +289,19 @@ function renderScroll(){
 }
 function scheduleScroll(){if(!scheduled){scheduled=true;requestAnimationFrame(renderScroll);}}
 window.addEventListener('scroll',scheduleScroll,{passive:true});
+if('IntersectionObserver' in window){
+  const routeObserver=new IntersectionObserver(entries=>{
+    if(entries.some(entry=>entry.isIntersecting)) playRoute();
+    else if(routeFrame){cancelAnimationFrame(routeFrame);routeFrame=0;}
+  },{threshold:.1});
+  routeObserver.observe(routeScene);
+}else playRoute();
 window.addEventListener('resize',()=>{measureHero();measureRoute();scheduleScroll();},{passive:true});
 reducedMotion.addEventListener('change',()=>{
   document.documentElement.classList.toggle('js-motion',!reducedMotion.matches);
   if(reducedMotion.matches){
+    if(routeFrame){cancelAnimationFrame(routeFrame);routeFrame=0;}
+    renderRoute(1);
     ['--exp-x','--exp-r'].forEach(p=>experience.style.removeProperty(p));
     access.style.removeProperty('--access-y');
   }
@@ -302,6 +319,7 @@ if('IntersectionObserver' in window){
 try{document.querySelector('#year').textContent=new Intl.DateTimeFormat('fa-IR',{year:'numeric'}).format(new Date());}catch{}
 measureHero();
 measureRoute();
+renderRoute(0);
 renderScroll();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{measureRoute();scheduleScroll();});
 window.addEventListener('load',()=>{measureRoute();scheduleScroll();});

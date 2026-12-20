@@ -299,3 +299,60 @@
   .hero-pin { position: relative; }
   .phone-dark-skin { display: none; }
 }
+
+/* Bugsy identity, compact mobile rhythm, and the message hand-off. */
+:root{--accent:#a99bff;--accent-deep:#7565ce} .hero-message{position:absolute;left:50%;top:54%;z-index:7;transform:translate(-50%,calc(20px * (1 - var(--message-progress,0)))) scale(calc(.75 + .25 * var(--message-progress,0)));opacity:var(--message-opacity,0);background:var(--accent);color:#171324;border-radius:20px 20px 5px 20px;padding:8px 18px;font-size:15px;font-weight:800;pointer-events:none;white-space:nowrap;box-shadow:0 12px 30px #a99bff55}.hero-message span{font-size:10px;margin-right:8px}.hero-description small{font-size:.55em;font-weight:500;display:block;margin-top:3px}.chat-bubble.outgoing{background:#e8e3ff;color:#302954}.network-logo{border:1px solid #a99bff55;border-radius:30px}.route-direct{border-top-color:var(--accent)}.connection .status-dot,.footer-bottom .status-dot{background:var(--accent)}.footer-glow{background:#9e8aff4d}.footer{border-color:#b9abff44;background:linear-gradient(125deg,#b9abff20,#ffffff09 55%,#a99bff13)}.footer-contact{display:flex;flex-direction:column;align-items:flex-start;gap:7px}.footer-contact h3{margin:12px 0 14px}.footer-contact>a{font-size:12px;color:#bdb9cf}.telegram-channel{display:inline-flex!important;align-items:center;gap:7px;border:1px solid #a99bff66;border-radius:50px;padding:8px 12px;margin-top:9px!important;color:white!important}.telegram-channel svg{width:20px;height:20px}.footer-main{grid-template-columns:1.6fr .8fr .8fr 1fr auto}.about-values article{border-color:#b9abff66}.about-values article>span{color:var(--accent-deep)}.call-card{border-color:#a99bff55}.call-controls .call-toggle{background:var(--accent)}.theme-switch .active{background:#302954}.bot-message b>span{color:var(--accent-deep)}
+@media(max-width:760px){.js-motion .hero{height:205svh}.experience{height:1150px}.calls{min-height:790px}.beta{min-height:0}.about{padding-block:65px}.footer-main{grid-template-columns:repeat(2,1fr)}.footer-contact{grid-column:1/-1;border-top:1px solid #ffffff20;padding-top:12px}.footer .back-top{position:absolute;left:0;top:0}}
+@media(max-width:480px){.js-motion .hero{height:195svh}.hero-description{font-size:20px}.hero-description small{font-size:11px}.hero-message{top:48%}.experience{height:1080px}.experience-sticky{min-height:690px}.calls{min-height:750px}.call-stage{min-height:460px}.beta,.bots,.about{padding-block:55px}.download{min-height:0}.footer-contact>a{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.hero-message{display:none}}
+
+/* Free scrolling: animated scenes occupy their own content height. */
+.hero,.js-motion .hero{height:100svh;min-height:680px}
+.hero-pin{position:relative}
+.route-track,.js-motion .route-track{height:auto}
+.route-stage,.js-motion .route-stage{position:relative;top:auto;height:auto;min-height:680px;overflow:visible}
+.experience{height:820px}
+.experience-sticky{position:relative;top:auto;height:820px;min-height:0}
+.experience-bunny{left:0;bottom:30px;z-index:6}
+.phone-dark-skin .phone-content,.phone-dark-skin .phone-status{background:#121212!important}
+.phone-dark-skin .logo-art{isolation:auto;filter:invert(1);mix-blend-mode:screen}
+@media(max-width:760px){
+  .hero,.js-motion .hero{height:100svh;min-height:700px}
+  .route-stage,.js-motion .route-stage{min-height:0;overflow:hidden;padding:32px 0}
+  .experience{height:850px}
+  .experience-sticky{height:850px;padding:48px 20px 20px}
+  .experience-stage{top:300px;left:0;width:100%;height:500px;scale:.76}
+  .experience-bunny{top:8px;left:5%;bottom:auto;width:80px}
+  .section-heading p:not(.eyebrow){font-size:15px;line-height:1.9}
+  .button,.menu-toggle,.theme-switch button,.download-options>button{min-height:46px}
+  .label-one,.label-two{display:none}
+  .bot-strip{font-size:12px}
+}
+@media(max-width:480px){
+  .hero,.js-motion .hero{min-height:700px}
+  .experience{height:790px}
+  .experience-sticky{height:790px}
+  .experience-stage{top:300px;left:-12%;width:124%;scale:.62}
+  .experience-bunny{top:0;left:3%;width:70px}
+  .theme-switch{top:232px;right:20px}
+  .theme-switch span{font-size:13px}
+  .download-options{grid-template-columns:1fr}
+  .download-options>button:last-child{grid-column:auto}
+  .footer-main>div:not(.footer-brand)>a,.footer-contact>a{font-size:13px}
+}
+.footer-developer{margin:14px 0 0!important;font-size:13px!important;color:#e5e0ff!important;font-weight:600}
+.footer-github{display:inline-flex;align-items:center;gap:8px;margin-top:8px;color:#c9c4df;font:12px Arial,sans-serif;direction:ltr;overflow-wrap:anywhere}
+.footer-github svg{width:18px;height:18px;flex-shrink:0}
+.footer-github:hover{color:#fff}
+
+/* Intro remains pinned only for the three-phone scroll transition. */
+.hero,.js-motion .hero{height:230svh;min-height:0}
+.hero-pin{position:sticky;top:0}
+/* The source is a white JPEG: inversion and screen blending leave only the rabbit visible. */
+.footer .brand .logo-art{width:42px;isolation:auto;mix-blend-mode:screen;filter:invert(1)}
+.footer .brand .footer-logo{display:block;width:40px;height:54px;object-fit:contain;flex-shrink:0}
+.access-bottom{height:auto;min-height:80px;padding:24px 0 42px}
+.access{min-height:0}
+@media(max-width:760px){.hero,.js-motion .hero{height:205svh;min-height:0}}
+@media(max-width:480px){.hero,.js-motion .hero{height:195svh;min-height:0}}
+@media(prefers-reduced-motion:reduce){.hero,.js-motion .hero{height:100svh}.hero-pin{position:relative}}
